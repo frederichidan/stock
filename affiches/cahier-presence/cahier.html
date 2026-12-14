@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Cahier de présence RCA</title>
+<link href="fonts/fonts.css" rel="stylesheet">
+<style>
+  @page { size: 210mm 297mm; margin: 0; }
+  :root{
+    --navy:#0a1747; --royal:#1c3f9e; --yellow:#f5c400; --green:#22a34a;
+    --ink:#0d1530; --muted:#5b6478; --line:#c9d0de; --soft:#eef2fa; --soft2:#f7f9fd;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:#fff;color:var(--ink);font-family:Inter,sans-serif}
+  .page{position:relative;width:210mm;height:297mm;overflow:hidden;page-break-after:always;display:flex;flex-direction:column}
+  .page:last-child{page-break-after:auto}
+  .flag{display:flex;height:2.2mm;flex:none}
+  .flag i{flex:1} .flag i:nth-child(1){background:var(--green)} .flag i:nth-child(2){background:var(--yellow)} .flag i:nth-child(3){background:var(--royal)}
+  .box{display:inline-block;width:3.6mm;height:3.6mm;border:.35mm solid var(--navy);border-radius:.6mm;vertical-align:-.7mm;margin-right:1.2mm;background:#fff}
+  .fill{display:inline-block;border-bottom:.3mm dotted var(--muted);min-width:20mm;height:4.2mm;vertical-align:bottom}
+
+  /* ---------- couverture ---------- */
+  .cover{background:var(--navy);color:#fff;align-items:center;text-align:center;
+    background:radial-gradient(70% 45% at 50% 40%, #1c3f9e 0%, transparent 70%), var(--navy)}
+  .cover::before{content:"";position:absolute;inset:9mm;border:.4mm solid rgba(245,196,0,.35);pointer-events:none}
+  .cover .club{margin-top:22mm;font-weight:700;font-size:4.2mm;letter-spacing:1.6mm;text-transform:uppercase}
+  .cover .club small{display:block;color:var(--yellow);font-size:3.2mm;letter-spacing:1.2mm;margin-top:1mm}
+  .cover img{height:78mm;margin-top:14mm;filter:drop-shadow(0 3mm 6mm rgba(0,0,0,.45))}
+  .cover h1{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;line-height:.95;margin-top:12mm}
+  .cover h1 span{display:block;font-size:12mm;letter-spacing:1mm}
+  .cover h1 b{display:block;font-weight:400;font-size:24mm;color:var(--yellow);letter-spacing:.6mm;margin-top:3mm}
+  .cover .season{margin-top:4mm;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:9mm;font-weight:600}
+  .cover .fields{margin-top:12mm;width:140mm;display:flex;flex-direction:column;gap:4.5mm;text-align:left;font-size:3.8mm;font-weight:600}
+  .cover .fields div{display:flex;align-items:flex-end;gap:3mm}
+  .cover .fields .fill{flex:1;border-bottom-color:rgba(255,255,255,.6);height:5mm}
+  .cover .motto{position:absolute;bottom:20mm;left:0;right:0;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;font-size:7.5mm}
+  .cover .motto em{color:var(--yellow)}
+  .cover .flag{position:absolute;left:0;right:0;bottom:0;height:4mm}
+
+  /* ---------- mode d'emploi ---------- */
+  .guide{padding:0 18mm}
+  .guide h2{font-family:Anton,sans-serif;font-weight:400;font-size:9mm;text-transform:uppercase;color:var(--navy);margin:16mm 0 2mm}
+  .guide .lead{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:6mm;font-weight:600;color:var(--royal);margin-bottom:8mm}
+  .steps{list-style:none;display:flex;flex-direction:column;gap:6mm;counter-reset:s}
+  .steps li{display:flex;gap:5mm;font-size:3.9mm;line-height:1.5;counter-increment:s}
+  .steps li::before{content:counter(s);flex:none;width:9mm;height:9mm;border-radius:50%;background:var(--yellow);color:var(--navy);
+    font-family:Anton,sans-serif;font-size:5mm;display:grid;place-items:center}
+  .steps b{color:var(--navy)}
+  .codes{margin-top:10mm;display:grid;grid-template-columns:repeat(4,1fr);gap:4mm}
+  .code{background:var(--soft);border-radius:2mm;padding:4mm;text-align:center}
+  .code b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:10mm;color:var(--navy);line-height:1}
+  .code span{display:block;margin-top:1.5mm;font-size:3.3mm;font-weight:600}
+  .note{margin-top:10mm;border-left:1.4mm solid var(--green);background:var(--soft2);padding:4mm 5mm;font-size:3.6mm;line-height:1.5}
+  .note b{color:var(--navy)}
+  .guide .bottom{position:absolute;left:18mm;right:18mm;bottom:14mm;display:flex;justify-content:space-between;align-items:flex-end;
+    border-top:.3mm solid var(--line);padding-top:4mm;font-size:3.2mm;color:var(--muted)}
+  .guide .bottom .m{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:6mm;font-weight:600;color:var(--navy)}
+  .guide .bottom .m em{color:var(--green)}
+
+  /* ---------- en-tête des fiches ---------- */
+  .head{background:var(--navy);color:#fff;display:flex;align-items:center;gap:5mm;padding:6mm 12mm 5mm;flex:none}
+  .head img{height:19mm}
+  .head .t{flex:1;min-width:0}
+  .head small{display:block;font-size:2.8mm;font-weight:700;letter-spacing:.9mm;text-transform:uppercase;color:var(--yellow)}
+  .head h1{font-family:Anton,sans-serif;font-weight:400;font-size:9.5mm;line-height:1.05;text-transform:uppercase;letter-spacing:.3mm;margin-top:2.6mm}
+  .head .num{flex:none;text-align:center;border:.4mm solid rgba(245,196,0,.6);border-radius:2mm;padding:2mm 4mm;min-width:30mm}
+  .head .num span{display:block;font-size:2.6mm;font-weight:700;letter-spacing:.6mm;text-transform:uppercase;color:var(--yellow)}
+  .head .num i{display:block;height:7mm;border-bottom:.3mm dotted rgba(255,255,255,.7);margin-top:1mm}
+  .body{flex:1;display:flex;flex-direction:column;padding:4mm 12mm 0;min-height:0}
+
+  /* informations de la séance */
+  .info{display:grid;grid-template-columns:1fr 1fr;gap:2.4mm 8mm;font-size:3.2mm;font-weight:600;flex:none}
+  .info > div{display:flex;align-items:flex-end;gap:2mm;white-space:nowrap}
+  .info .lbl{color:var(--navy);font-weight:800;font-size:2.7mm;letter-spacing:.3mm;text-transform:uppercase;flex:none}
+  .info .fill{flex:1;min-width:6mm}
+  .info .opt{font-weight:500;display:inline-flex;align-items:center;margin-right:2.5mm}
+  .info .wide{grid-column:1 / -1}
+
+  .legend{margin:3mm 0 2mm;display:flex;gap:5mm;align-items:center;font-size:2.8mm;color:var(--muted);flex:none}
+  .legend b{display:inline-grid;place-items:center;width:5mm;height:5mm;border-radius:50%;background:var(--navy);color:#fff;font-size:2.7mm;margin-right:1.2mm}
+  .legend b.r{background:var(--yellow);color:var(--navy)} .legend b.e{background:var(--royal)} .legend b.a{background:#9aa3b5}
+
+  /* tableau des joueurs */
+  table{width:100%;border-collapse:collapse;table-layout:fixed}
+  th{background:var(--navy);color:#fff;font-size:2.6mm;font-weight:700;letter-spacing:.3mm;text-transform:uppercase;padding:1.6mm 1mm;text-align:center}
+  th.l{text-align:left;padding-left:2mm}
+  th.c{width:9mm} th.c.p{background:var(--green)} th.c.r{background:var(--yellow);color:var(--navy)} th.c.e{background:var(--royal)} th.c.a{background:#7d879c}
+  td{border-bottom:.25mm solid var(--line);border-right:.25mm solid var(--line);font-size:2.8mm;color:var(--muted);text-align:center;vertical-align:middle}
+  td:last-child{border-right:none}
+  tr:nth-child(even) td{background:var(--soft2)}
+  td.n{font-weight:700;color:var(--navy);width:8mm}
+  td.chk::after{content:"";display:inline-block;width:3.3mm;height:3.3mm;border:.3mm solid #8d97ad;border-radius:50%;background:#fff}
+
+  .totals{flex:none;margin-top:3mm;display:grid;grid-template-columns:repeat(4,1fr) 1.6fr;gap:2.5mm}
+  .tot{border:.3mm solid var(--line);border-radius:1.5mm;padding:1.6mm 2.4mm;display:flex;flex-direction:column;gap:1mm}
+  .tot span{font-size:2.5mm;font-weight:800;letter-spacing:.3mm;text-transform:uppercase;color:var(--navy)}
+  .tot i{height:5mm}
+  .tot.p{border-top:1mm solid var(--green)} .tot.r{border-top:1mm solid var(--yellow)} .tot.e{border-top:1mm solid var(--royal)} .tot.a{border-top:1mm solid #9aa3b5}
+  .tot.sig{border-top:1mm solid var(--navy)}
+  .obs{flex:none;margin-top:2.5mm;border:.3mm solid var(--line);border-radius:1.5mm;padding:1.6mm 2.4mm;min-height:14mm}
+  .obs span{font-size:2.5mm;font-weight:800;letter-spacing:.3mm;text-transform:uppercase;color:var(--navy)}
+  .obs i{display:block;border-bottom:.25mm dotted var(--line);height:5mm}
+  .foot{flex:none;display:flex;justify-content:space-between;align-items:center;padding:2.2mm 12mm;font-size:2.5mm;color:var(--muted)}
+  .foot em{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;font-size:4mm;color:var(--navy)}
+  .foot em b{color:var(--green);font-weight:600}
+
+  /* récapitulatif mensuel */
+  .recap td{font-size:2.6mm}
+  .recap th.d{width:9.6mm;font-size:2.3mm;padding:1mm .5mm;letter-spacing:0;line-height:1.25}
+  .recap th.d i{display:block;height:5mm;margin-top:.8mm;background:rgba(255,255,255,.12);border-radius:.6mm}
+  .recap th.sum{width:12mm;background:var(--green)} .recap th.pct{width:12mm;background:var(--yellow);color:var(--navy)}
+  .recap td.sum, .recap td.pct{background:var(--soft)!important}
+</style>
+</head>
+<body>
+<div id="cahier"></div>
+
+<!-- Modèles -->
+<template id="t-couverture">
+  <section class="page cover">
+    <div class="club">Rugby Club Akanda<small>Sevens · Akanda</small></div>
+    <img src="ecusson-hd.png" alt="">
+    <h1><span>Cahier de</span><b>présence</b></h1>
+    <div class="season">Entraînements · saison 2026-2027</div>
+    <div class="fields">
+      <div>Groupe <i class="fill"></i></div>
+      <div>Encadrant(s) <i class="fill"></i></div>
+      <div>Cahier n° <i class="fill" style="flex:.4"></i> du <i class="fill"></i> au <i class="fill"></i></div>
+    </div>
+    <p class="motto">Plus qu’un club, <em>une famille&nbsp;!</em></p>
+    <div class="flag"><i></i><i></i><i></i></div>
+  </section>
+</template>
+
+<template id="t-guide">
+  <section class="page guide">
+    <h2>Mode d’emploi</h2>
+    <p class="lead">Un entraînement, une fiche. Chaque fin de mois, un récapitulatif.</p>
+    <ol class="steps">
+      <li><span><b>Avant la séance</b>, remplissez le haut de la fiche : date, jour, horaire, lieu, groupe, encadrants et thème de la séance.</span></li>
+      <li><span><b>À l’arrivée des joueurs</b>, écrivez leur nom et cochez une seule colonne par joueur : présent, en retard, excusé ou absent.</span></li>
+      <li><span><b>À la fin de la séance</b>, comptez les totaux, notez vos observations (blessures, tenue, comportement…) et signez la fiche.</span></li>
+      <li><span><b>À la fin du mois</b>, reportez les présences sur le récapitulatif mensuel : la date de chaque séance en haut des colonnes, puis P, R, E ou A pour chaque joueur.</span></li>
+    </ol>
+    <div class="codes">
+      <div class="code"><b>P</b><span>Présent</span></div>
+      <div class="code"><b>R</b><span>En retard</span></div>
+      <div class="code"><b>E</b><span>Excusé</span></div>
+      <div class="code"><b>A</b><span>Absent</span></div>
+    </div>
+    <p class="note"><b>Pourquoi ce cahier ?</b> Les équipements sont attribués aux joueurs qui participent régulièrement aux entraînements. Le récapitulatif mensuel permet de suivre l’assiduité de chacun en toute transparence.</p>
+    <div class="bottom">
+      <span>Entraînements : lundi et jeudi dès 17h30 · stade de l’INJS, Soduco</span>
+      <span class="m">Plus qu’un club, <em>une famille&nbsp;!</em></span>
+    </div>
+  </section>
+</template>
+
+<template id="t-fiche">
+  <section class="page fiche">
+    <div class="head">
+      <img src="ecusson.png" alt="">
+      <div class="t"><small>Rugby Club Akanda · Sevens</small><h1>Fiche de présence</h1></div>
+      <div class="num"><span>Séance n°</span><i></i></div>
+    </div>
+    <div class="flag"><i></i><i></i><i></i></div>
+    <div class="body">
+      <div class="info">
+        <div><span class="lbl">Date</span><i class="fill"></i></div>
+        <div><span class="lbl">Jour</span><span class="opt"><i class="box"></i>Lundi</span><span class="opt"><i class="box"></i>Jeudi</span><span class="opt"><i class="box"></i>Autre</span><i class="fill"></i></div>
+        <div><span class="lbl">Horaire</span>de <i class="fill" style="flex:.5"></i> à <i class="fill" style="flex:.5"></i></div>
+        <div><span class="lbl">Lieu</span><span class="opt"><i class="box"></i>Stade de l’INJS</span><span class="opt"><i class="box"></i>Autre</span><i class="fill"></i></div>
+        <div><span class="lbl">Groupe</span><span class="opt"><i class="box"></i>Seniors</span><span class="opt"><i class="box"></i>École de rugby</span><i class="fill"></i></div>
+        <div><span class="lbl">Encadrant(s)</span><i class="fill"></i></div>
+        <div class="wide"><span class="lbl">Thème de la séance</span><i class="fill"></i></div>
+      </div>
+      <div class="legend">
+        <span>Une seule case par joueur :</span>
+        <span><b>P</b>présent</span><span><b class="r">R</b>en retard</span><span><b class="e">E</b>excusé</span><span><b class="a">A</b>absent</span>
+      </div>
+      <table class="joueurs">
+        <thead><tr>
+          <th style="width:8mm">N°</th><th class="l">Nom et prénom</th>
+          <th class="c p">P</th><th class="c r">R</th><th class="c e">E</th><th class="c a">A</th>
+          <th class="l" style="width:46mm">Observation</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="totals">
+        <div class="tot p"><span>Présents</span><i></i></div>
+        <div class="tot r"><span>Retards</span><i></i></div>
+        <div class="tot e"><span>Excusés</span><i></i></div>
+        <div class="tot a"><span>Absents</span><i></i></div>
+        <div class="tot sig"><span>Signature de l’encadrant</span><i></i></div>
+      </div>
+      <div class="obs"><span>Observations sur la séance</span><i></i><i></i></div>
+    </div>
+    <div class="foot"><span>Rugby Club Akanda · fiche de présence</span><em>Plus qu’un club, <b>une famille&nbsp;!</b></em><span class="pg"></span></div>
+  </section>
+</template>
+
+<template id="t-recap">
+  <section class="page recap">
+    <div class="head">
+      <img src="ecusson.png" alt="">
+      <div class="t"><small>Rugby Club Akanda · Sevens</small><h1>Récapitulatif du mois</h1></div>
+      <div class="num"><span>Mois de</span><i></i></div>
+    </div>
+    <div class="flag"><i></i><i></i><i></i></div>
+    <div class="body">
+      <div class="info">
+        <div><span class="lbl">Groupe</span><i class="fill"></i></div>
+        <div><span class="lbl">Encadrant(s)</span><i class="fill"></i></div>
+      </div>
+      <div class="legend">
+        <span>Date de la séance dans la case blanche de chaque colonne, puis :</span>
+        <span><b>P</b>présent</span><span><b class="r">R</b>retard</span><span><b class="e">E</b>excusé</span><span><b class="a">A</b>absent</span>
+      </div>
+      <table class="joueurs">
+        <thead><tr class="h"></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="obs" style="min-height:22mm"><span>Taux de présence = (P + R) ÷ nombre de séances × 100 · Observations</span><i></i><i></i><i></i></div>
+    </div>
+    <div class="foot"><span>Rugby Club Akanda · récapitulatif mensuel</span><em>Plus qu’un club, <b>une famille&nbsp;!</b></em><span class="pg"></span></div>
+  </section>
+</template>
+
+<script>
+  // ?pages=couverture,guide,fiche*9,recap  (fiche*9 = 9 fiches) ; lignes : ?lignes=30
+  const q = new URLSearchParams(location.search);
+  const plan = (q.get('pages') || 'fiche').split(',').flatMap((p) => { const [k, n] = p.split('*'); return Array(+(n || 1)).fill(k); });
+  const LIGNES = +(q.get('lignes') || 30), SEANCES = +(q.get('seances') || 10);
+  const root = document.getElementById('cahier');
+  for (const k of plan) {
+    const page = document.getElementById('t-' + k).content.firstElementChild.cloneNode(true);
+    if (k === 'fiche') {
+      const tb = page.querySelector('tbody');
+      for (let i = 1; i <= LIGNES; i++) {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td class="n">${i}</td><td></td><td class="chk"></td><td class="chk"></td><td class="chk"></td><td class="chk"></td><td></td>`;
+        tb.appendChild(tr);
+      }
+    }
+    if (k === 'recap') {
+      const h = page.querySelector('tr.h');
+      h.innerHTML = '<th style="width:8mm">N°</th><th class="l">Nom et prénom</th>' +
+        Array.from({ length: SEANCES }, (_, i) => `<th class="d">N° ${i + 1}<i></i></th>`).join('') +
+        '<th class="sum">P + R</th><th class="pct">Taux %</th>';
+      const tb = page.querySelector('tbody');
+      for (let i = 1; i <= LIGNES; i++) {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td class="n">${i}</td><td></td>` + '<td></td>'.repeat(SEANCES) + '<td class="sum"></td><td class="pct"></td>';
+        tb.appendChild(tr);
+      }
+    }
+    root.appendChild(page);
+  }
+  // hauteur des lignes : le tableau remplit l'espace libre de la page
+  document.fonts.ready.then(() => {
+    for (const page of document.querySelectorAll('.page.fiche, .page.recap')) {
+      const body = page.querySelector('.body'), rows = [...page.querySelector('table').tBodies[0].rows];
+      for (let pass = 0; pass < 2; pass++) {
+        const h0 = rows[0].getBoundingClientRect().height;
+        const libre = body.getBoundingClientRect().bottom - body.lastElementChild.getBoundingClientRect().bottom - 3;
+        const h = Math.floor((h0 + libre / rows.length) * 10) / 10;
+        for (const r of rows) r.style.height = h + 'px';
+      }
+    }
+    const pages = document.querySelectorAll('.page');
+    pages.forEach((p, i) => { const s = p.querySelector('.pg'); if (s && pages.length > 1) s.textContent = `page ${i + 1}`; });
+    document.body.dataset.pret = '1';
+  });
+</script>
+</body>
+</html>
